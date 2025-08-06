@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Mi Novia Hermosa 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1b0034 0%, #0f0f2e 100%);
+      font-family: 'Open Sans', sans-serif;
+      color: #ffe6f0;
+      text-align: center;
+    }
+    .heart, .star {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      transform: rotate(-45deg);
+      animation: float 6s infinite ease-in;
+      pointer-events: none;
+    }
+    .heart {
+      background: red;
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+    }
+    canvas.fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      height: 100vh;
+      background: radial-gradient(circle at center, #1b0034 0%, #0f0f2e 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #ffe6f0;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.2em;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease-in-out;
+      color: #ffc0cb;
+      text-shadow: 0 0 15px #ff6fa1;
+    }
+    #message {
+      font-size: 1.5em;
+      max-width: 700px;
+      line-height: 1.6;
+      animation: fadeIn 2s ease-in-out;
+      color: #fff0f5;
+      min-height: 120px;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 30px;
+      background-color: #ff4e91;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-family: 'Pacifico', cursive;
+      box-shadow: 0 0 10px #ff4e91;
+    }
+    button:hover {
+      background-color: #ff6fa1;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ff6fa1;
+    }
+    .heart, .star {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      transform: rotate(-45deg);
+      animation: float 6s infinite ease-in;
+      pointer-events: none;
+    }
+    .heart {
+      background: red;
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+    .star {
+      background: radial-gradient(circle, #fff 0%, #ff6fa1 80%);
+      border-radius: 50%;
+      box-shadow: 0 0 10px #fff;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+    }
+    .gallery {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .gallery img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 0 10px #ff6fa1;
+      transition: transform 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks" class="fireworks"></canvas>
+
+  <h1>Para la Reina de mi Corazón 💖</h1>
+  <div id="message">Eres la luz que ilumina mi mundo, mi amor.</div>
+  <button onclick="nextMessageAndPlay()">Otro Mensaje 💌</button>
+
+  <div class="gallery">
+    <img src="https://i.imgur.com/HHyyceR.jpeg" alt="Foto de ella">
+    <img src="https://i.imgur.com/Wpvzbaa.jpeg" alt="Foto de ella">
+    <img src="https://i.imgur.com/DkY2OQB.jpeg" alt="Foto de ella">
+    <img src="https://i.imgur.com/3UvXCGQ.jpeg" alt="Foto de ella">
+  </div>
+
+
+  <audio id="bg-music" loop>
+    <source src="https://github.com/gonzalezwerner/princesahermosa/raw/refs/heads/main/No%20Te%20Voy%20a%20Dejar%20-%20Neztor%20Mvl%20ft%20Thin%20&%20Manhy%20(Letra)%20(mp3cut.net).mp3" type="audio/mp3">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <script>
+    const music = document.getElementById("bg-music");
+
+    function nextMessageAndPlay() {
+      if (music.paused) music.play();
+      nextMessage();
+    }
+
+    const messages = [
+      "Eres la razón por la que sonrío cada día. 💕",
+      "Contigo, todo tiene sentido. 🌟",
+      "Te elijo hoy y siempre. ❤️",
+      "Gracias por ser tan increíble. 😘",
+      "Mi corazón late por ti, mi amor. 💓",
+      "Eres mi paz, mi alegría, mi todo. ✨",
+      "Te amo con cada fibra de mi ser. 🌹",
+      "Nunca dudes de lo especial que eres para mí. 🌈",
+      "Eres el mejor regalo que me dio la vida. 🎁",
+      "Amarte es lo más bonito que me ha pasado. 🥰"
+    ];
+    let index = 0;
+    function nextMessage() {
+      index = (index + 1) % messages.length;
+      const msgDiv = document.getElementById("message");
+      msgDiv.style.opacity = 0;
+      setTimeout(() => {
+        msgDiv.textContent = messages[index];
+        msgDiv.style.opacity = 1;
+      }, 400);
+    }
+
+    const colors = ["#ff4e91", "#ff6f91", "#ff8aa1", "#ffb6c1"];
+    function createFloatingHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+      heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createFloatingHeart, 300);
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    function HeartParticle(x, y, color) {
+      this.x = x;
+      this.y = y;
+      this.size = Math.random() * 6 + 2;
+      this.speedX = Math.random() * 6 - 3;
+      this.speedY = Math.random() * -6 - 1;
+      this.gravity = 0.05;
+      this.alpha = 1;
+      this.color = color;
+    }
+
+    HeartParticle.prototype.update = function () {
+      this.speedY += this.gravity;
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.alpha -= 0.01;
+    };
+
+    HeartParticle.prototype.draw = function () {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.moveTo(this.x, this.y);
+      ctx.bezierCurveTo(
+        this.x + this.size / 2,
+        this.y - this.size,
+        this.x + this.size * 2,
+        this.y + this.size / 2,
+        this.x,
+        this.y + this.size * 2
+      );
+      ctx.bezierCurveTo(
+        this.x - this.size * 2,
+        this.y + this.size / 2,
+        this.x - this.size / 2,
+        this.y - this.size,
+        this.x,
+        this.y
+      );
+      ctx.fill();
+      ctx.restore();
+    };
+
+    let hearts = [];
+    function createExplosion(x, y) {
+      for (let i = 0; i < 25; i++) {
+        hearts.push(new HeartParticle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < hearts.length; i++) {
+        hearts[i].update();
+        hearts[i].draw();
+        if (hearts[i].alpha <= 0) {
+          hearts.splice(i, 1);
+          i--;
+        }
+      }
+      requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+    setInterval(() => {
+      createExplosion(Math.random() * canvas.width, Math.random() * canvas.height * 0.5);
+    }, 1200);
+  </script>
+</body>
+</html>
